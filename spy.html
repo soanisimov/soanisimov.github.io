@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2a41">
+<meta name="theme-color" content="#222222">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,18 +11,18 @@
 <meta name="format-detection" content="telephone=no">
 <title>Шпион</title>
 <style>
-:root{--bg:#1b2a41;--fg:#f4efe6;--mut:#a9b4c6;--ac:#f2c14e;--acfg:#1b1b1b;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);
+:root{--bg:#222222;--fg:#f4efe6;--mut:#E6E6E6;--ac:#F5E7C6;--acfg:#1b1b1b;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;transition:background .5s}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font:17px/1.4 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;transition:background .5s;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 input{-webkit-user-select:text;user-select:text}
-:root.reveal{--bg:#4a1d2f;--ac:#ff8a5c}
+:root.reveal{--bg:#53A2C7;--ac:#FBFDD8}
 :root.vote{--bg:#0f3d3e;--ac:#7fe0c3}
 :root.result{--bg:#22183a;--ac:#ffd166}
-h1,h2,.mono{font-family:"Courier New",Courier,monospace;letter-spacing:.02em}
+h1,h2,.mono{letter-spacing:.02em}
 h1{font-size:34px;margin:8px 0 2px}
-h2{font-size:14px;margin:26px 0 10px;color:var(--mut);font-weight:700}
+h2{font-size:14px;margin:20px 0;color:var(--mut);font-weight:700}
 .wrap{max-width:520px;margin:0 auto;padding:20px max(18px,env(safe-area-inset-left,0px)) 28px max(18px,env(safe-area-inset-right,0px));min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .screen{display:none;flex:1;flex-direction:column}
 .screen.on{display:flex}
@@ -34,10 +34,10 @@ input::placeholder{color:var(--mut)}
 button{font:inherit;cursor:pointer;border:0;color:var(--fg);-webkit-appearance:none;appearance:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .x{width:46px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px}
 .ghost{width:100%;padding:12px;border-radius:12px;background:transparent;border:1px dashed var(--line);color:var(--mut)}
-.packs{display:flex;flex-wrap:wrap;gap:8px}
-.pack{padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.packs{display:flex;flex-wrap:wrap;gap:6px}
+.pack{padding:6px 11px;font-size:14px;line-height:1.3;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .pack.sel{background:var(--ac);color:var(--acfg);border-color:var(--ac);font-weight:700}
-.pack small{opacity:.7;margin-left:4px}
+.pack small{opacity:.7;margin-left:3px;font-size:11px}
 .big{display:block;width:100%;padding:18px;border-radius:16px;background:var(--ac);color:var(--acfg);font-size:20px;font-weight:800;margin-top:auto;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
 .big:disabled{opacity:.55}
@@ -48,17 +48,21 @@ button{font:inherit;cursor:pointer;border:0;color:var(--fg);-webkit-appearance:n
 .count{font-size:120px;font-weight:800;color:var(--ac);line-height:1}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.role{font-size:40px;font-weight:800;color:var(--ac);word-break:break-word}
+.role{font-size:40px;font-weight:800;color:var(--ac);word-break:break-word;border: 3px solid var(--ac); padding: 15px; border-radius: 25px; margin-top: 15px; margin-bottom: 15px;}
+.role .cat{font-size:15px;font-weight:600;color:var(--mut);margin-top:6px}
 .hint{color:var(--mut);font-size:15px}
 .votes{display:grid;gap:10px;margin-top:20px}
-.vbtn{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:20px;font-weight:700}
-.vbtn:active{background:var(--ac);color:var(--acfg)}
+.vbtn{padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:20px;font-weight:700;animation:rise .35s ease-out backwards;animation-delay:calc(var(--i)*60ms + 120ms);transition:transform .15s,background .15s,color .15s,opacity .25s}
+.vbtn:active{background:var(--ac);color:var(--acfg);transform:scale(.97)}
+.vbtn.picked{background:var(--ac);color:var(--acfg);border-color:var(--ac);transform:scale(1.03)}
+.votes.done .vbtn:not(.picked){opacity:0;transform:scale(.96)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .slot{font-size:46px;font-weight:800;min-height:56px;word-break:break-word}
 .verdict{font-size:22px;font-weight:700;margin-top:6px}
 .dim{opacity:.0;transition:opacity .6s}
 .dim.on{opacity:1}
 .tally{color:var(--mut);font-size:15px}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.pop,.vbtn{animation:none}}
 </style>
 </head>
 <body>
@@ -67,11 +71,10 @@ button{font:inherit;cursor:pointer;border:0;color:var(--fg);-webkit-appearance:n
 <!-- 1. Настройка -->
 <section id="setup" class="screen on">
   <h1>ШПИОН</h1>
-  <p class="sub">Один из вас не знает слова. Найдите его.</p>
   <h2>Игроки</h2>
   <div id="names"></div>
   <button class="ghost" id="addP">+ добавить игрока</button>
-  <h2>Паки слов</h2>
+  <h2>Категории</h2>
   <div class="packs" id="packs"></div>
   <p class="err" id="err"></p>
   <div class="spacer"></div>
@@ -102,11 +105,11 @@ button{font:inherit;cursor:pointer;border:0;color:var(--fg);-webkit-appearance:n
 <!-- 4. Результат -->
 <section id="result" class="screen">
   <div class="center">
-    <div class="hint">Шпионом был…</div>
+    <div class="hint">Шпионом был(a):</div>
     <div class="slot mono" id="slot"></div>
     <div id="after" class="dim">
-      <div class="hint">Слово было</div>
-      <div class="role pop" id="word"></div>
+      <div class="hint">Слово было:</div>
+      <div class="role pop"><div id="word"></div><div class="cat" id="wordCat"></div></div>
       <div class="verdict" id="verdict"></div>
       <p class="tally" id="tally"></p>
     </div>
@@ -120,13 +123,29 @@ button{font:inherit;cursor:pointer;border:0;color:var(--fg);-webkit-appearance:n
 /* ============ ПАКИ СЛОВ — редактируйте здесь ============
    Добавляйте новые паки и слова по образцу. */
 const PACKS = {
-  "Места": ["Аэропорт","Больница","Школа","Кинотеатр","Пляж","Цирк","Вокзал","Библиотека","Ресторан","Зоопарк","Космическая станция","Банк","Музей","Баня","Стадион"],
-  "Города": ["Киев","Львов","Париж","Токио","Нью-Йорк","Венеция","Лондон","Берлин","Прага","Стамбул","Рим","Барселона","Одесса","Дубай","Сидней"],
-  "Вещи": ["Зонтик","Чайник","Ножницы","Зеркало","Рюкзак","Будильник","Утюг","Расчёска","Пылесос","Лупа","Гитара","Часы","Очки","Фонарик","Скакалка"],
-  "Еда": ["Борщ","Пицца","Суши","Шоколад","Мороженое","Вареники","Арбуз","Сыр","Попкорн","Блины","Шашлык","Круассан","Гамбургер","Лимон","Кофе"],
-  "Животные": ["Слон","Пингвин","Кошка","Волк","Дельфин","Жираф","Сова","Хомяк","Крокодил","Медведь","Лиса","Попугай","Панда","Лошадь","Улитка"],
-  "Профессии": ["Врач","Пилот","Повар","Программист","Учитель","Пожарный","Художник","Космонавт","Таксист","Юрист","Фермер","Барабанщик","Охранник","Водолаз","Журналист"]
-};
+  "Места": ["Аэропорт","Больница","Школа","Кинотеатр","Пляж","Цирк","Вокзал","Библиотека","Ресторан","Зоопарк","Космическая станция","Банк","Музей","Баня","Стадион","Аквапарк","Метро","Отель","Тюрьма","Торговый центр","Ночной клуб","Автосервис","Подводная лодка","Замок","Парк аттракционов"],
+  "Города": ["Киев","Львов","Париж","Токио","Нью-Йорк","Венеция","Лондон","Берлин","Прага","Стамбул","Рим","Барселона","Одесса","Дубай","Сидней","Амстердам","Варшава","Лос-Анджелес","Рио-де-Жанейро","Сеул","Будапешт","Мадрид","Торонто","Шанхай","Черновцы"],
+  "Вещи": ["Зонтик","Чайник","Ножницы","Зеркало","Рюкзак","Будильник","Утюг","Расчёска","Пылесос","Лупа","Гитара","Часы","Очки","Фонарик","Скакалка","Наушники","Телевизор","Калькулятор","Фотоаппарат","Дрон","Микроволновка","Чемодан","Бинокль","Принтер","Геймпад"],
+  "Еда": ["Борщ","Пицца","Суши","Шоколад","Мороженое","Вареники","Арбуз","Сыр","Попкорн","Блины","Шашлык","Круассан","Гамбургер","Лимон","Кофе","Пельмени","Хачапури","Пончики","Тако","Рамен","Картошка фри","Тирамису","Хот-дог","Паста","Чизкейк"],
+  "Животные": ["Слон","Пингвин","Кошка","Волк","Дельфин","Жираф","Сова","Хомяк","Крокодил","Медведь","Лиса","Попугай","Панда","Лошадь","Улитка","Кенгуру","Енот","Лемур","Акула","Черепаха","Осьминог","Фламинго","Ёж","Летучая мышь","Капибара"],
+  "Профессии": ["Врач","Пилот","Повар","Программист","Учитель","Пожарный","Художник","Космонавт","Таксист","Юрист","Фермер","Барабанщик","Охранник","Водолаз","Журналист","Полицейский","Архитектор","Дизайнер","Актёр","Детектив","Бармен","Механик","Певец","Фотограф","Моряк"],
+  "Мемы": ["Узбекский плов","Бобр курва","Шайлушай","Скибиди туалет","Рикролл","Квадробер","NPC","Sigma Boy","Пепе",],
+  "Мультперсонажи": ["Шрек","Осёл","Кот в сапогах","Губка Боб","Патрик","Симба","Тимон","Пумба","Микки Маус","Дональд Дак","Том","Джерри","Скуби-Ду","Шэгги","Финес","Ферб","Гомер Симпсон","Барт Симпсон","Миньон","Стич","Рик Санчез","Морти","Маша","Медведь","Эльза"],
+  "Фильмы": ["Титаник","Аватар","Матрица","Один дома","Парк Юрского периода","Терминатор 2","Назад в будущее","Гарри Поттер и философский камень","Властелин колец: Братство кольца","Пираты Карибского моря","Форрест Гамп","Интерстеллар","Начало","Гладиатор","Криминальное чтиво","Мстители: Финал","Джокер","Король Лев","Звёздные войны","Маска","Человек-паук","Барби","Оппенгеймер","Шрек","Миссия невыполнима"],
+  "Алкоголь": ["Пиво","Вино","Шампанское","Водка","Виски","Коньяк","Текила","Ром","Джин","Самогон","Ликёр","Абсент","Сидр","Глинтвейн","Мартини","Мохито","Космополитен","Пина колада","Дайкири","Апероль шприц","Сангрия","Бренди","Бурбон","Саке","Настойка"],
+  "Музыка": ["Рок","Поп","Рэп","Хип-хоп","Джаз","Блюз","Классика","Метал","Панк-рок","Диско","Техно","Транс","Хаус","Регги","Фанк","Евродэнс","Драм-н-бейс","Инди-рок","K-pop","Фолк","Опера","Электроника","Лоу-фай","Фонк","Ретро"],
+  "Спорт": ["Футбол","Баскетбол","Волейбол","Теннис","Бокс","Плавание","Хоккей","Бейсбол","Регби","Гольф","Биатлон","Фигурное катание","Шахматы","Бодибилдинг","Скалолазание"],
+  "Транспорт": ["Автомобиль","Автобус","Трамвай","Троллейбус","Метро","Поезд","Самолёт","Вертолёт","Велосипед","Мотоцикл","Самокат","Яхта","Подводная лодка","Грузовик","Трактор"],
+  "Техника": ["Смартфон","Ноутбук","Компьютер","Планшет","Сервер","Роутер","Игровая приставка","Умные часы","Квадрокоптер","3D-принтер","Проектор","Монитор","Клавиатура","Мышь","Видеокамера"],
+  "Одежда": ["Футболка","Джинсы","Куртка","Пальто","Шапка","Кроссовки","Сандалии","Платье","Костюм","Галстук","Шарф","Перчатки","Пижама","Худи","Носки"],
+  "Природа": ["Вулкан","Водопад","Гора","Пустыня","Лес","Океан","Озеро","Река","Пещера","Ледник","Остров","Болото","Каньон","Радуга","Северное сияние"],
+  "Персонажи": ["Шерлок Холмс","Гарри Поттер","Джек Воробей","Дарт Вейдер","Бэтмен","Супермен","Человек-паук","Джокер","Индиана Джонс","Джеймс Бонд","Терминатор","Нео","Уэнсдей Аддамс","Питер Пен","Робин Гуд"],
+  "Игры": ["Minecraft","GTA V","The Sims","Counter-Strike 2","Dota 2","Fortnite","Among Us","Roblox","Portal 2","The Witcher 3","Cyberpunk 2077","Red Dead Redemption 2","Half-Life 2","Mortal Kombat","FIFA"],
+  "Бренды": ["Apple","Samsung","Nike","Adidas","Coca-Cola","Pepsi","McDonald's","IKEA","LEGO","Microsoft","Google","Sony","BMW","Mercedes-Benz","Tesla"],
+  "Эмоции": ["Радость","Грусть","Злость","Страх","Удивление","Смущение","Зависть","Гордость","Восторг","Разочарование","Паника","Спокойствие","Ностальгия","Отвращение","Влюблённость"],
+  "Праздники": ["Новый год","Рождество","Хэллоуин","День рождения","Пасха","День святого Валентина","Хэллоуин","День независимости","День смеха","Холи","Октоберфест","День матери","День отца","Масленица","Иван Купала"],
+  "Космос": ["Солнце","Луна","Марс","Юпитер","Сатурн","Чёрная дыра","Комета","Астероид","Метеорит","Галактика","Млечный Путь","Невесомость","Спутник","Ракета","Международная космическая станция"]
+}
 /* ======================================================== */
 
 const $ = id => document.getElementById(id);
@@ -141,7 +160,7 @@ try {
 } catch(e){}
 function save(){ try{ localStorage.setItem("spy-state", JSON.stringify({names, packs:[...chosen]})); }catch(e){} }
 
-const THEME = {setup:"#1b2a41",reveal:"#4a1d2f",vote:"#0f3d3e",result:"#22183a"};
+const THEME = {setup:"#222222",reveal:"#53A2C7",vote:"#0f3d3e",result:"#22183a"};
 function lock(btn, ms=500){ btn.disabled = true; setTimeout(()=>{ btn.disabled = false; }, ms); }
 function show(id){
   SCREENS.forEach(s => $(s).classList.toggle("on", s===id));
@@ -190,8 +209,9 @@ $("play").onclick = () => {
   if (new Set(players.map(p=>p.toLowerCase())).size !== players.length) return $("err").textContent = "Имена игроков должны отличаться.";
   if (!chosen.size) return $("err").textContent = "Выберите хотя бы один пак слов.";
   $("err").textContent = "";
-  const pool = [...chosen].flatMap(p => PACKS[p]);
-  G = { players, word: pick(pool), spy: Math.floor(Math.random()*players.length), order: shuffle(players.map((_,i)=>i)), step: 0, phase: "ask", votes: [], voter: 0 };
+  const pool = [...chosen].flatMap(p => PACKS[p].map(w => [w, p]));
+  const [word, cat] = pick(pool);
+  G = { players, word, cat, spy: Math.floor(Math.random()*players.length), order: shuffle(players.map((_,i)=>i)), step: 0, phase: "ask", votes: [], voter: 0 };
   nextPlayer();
 };
 
@@ -219,9 +239,9 @@ $("rBtn").onclick = async () => {
     const spy = G.order[G.step] === G.spy;
     $("rHint").textContent = spy ? "Ваша роль" : "Секретное слово";
     $("rRole").innerHTML = spy
-      ? '<div class="role pop">🕵️ Вы шпион</div><p class="hint">Слова вы не знаете. Слушайте остальных и не выдайте себя.</p>'
-      : '<div class="role pop"></div>';
-    if (!spy) $("rRole").firstChild.textContent = G.word;
+      ? '<div class="role pop">🕵️ Вы шпион!</div>'
+      : '<div class="role pop"><div class="w"></div><div class="cat"></div></div>';
+    if (!spy) { $("rRole").querySelector(".w").textContent = G.word; $("rRole").querySelector(".cat").textContent = " " + G.cat; }
     $("rRole").hidden = false;
     G.phase = "done"; $("rBtn").textContent = "Далее"; $("rBtn").disabled = false;
   } else if (G.phase === "done") {
@@ -236,12 +256,21 @@ function startVote(){ G.votes = G.players.map(()=>0); G.voter = 0; drawVote(); }
 function drawVote(){
   show("vote");
   G.lockUntil = Date.now() + 500;
-  $("vName").textContent = G.players[G.order[G.voter]];
-  const box = $("vBtns"); box.innerHTML = "";
+  G.busy = false;
+  const vn = $("vName"); vn.textContent = G.players[G.order[G.voter]];
+  vn.classList.remove("pop"); void vn.offsetWidth; vn.classList.add("pop");
+  const box = $("vBtns"); box.innerHTML = ""; box.classList.remove("done");
+  let k = 0;
   G.players.forEach((n,i) => {
     if (i === G.order[G.voter]) return;
-    const b = document.createElement("button"); b.className = "vbtn"; b.textContent = n;
-    b.onclick = () => { if (Date.now() < G.lockUntil) return; G.votes[i]++; G.voter++; G.voter < G.players.length ? drawVote() : showResult(); };
+    const b = document.createElement("button"); b.className = "vbtn"; b.textContent = n; b.style.setProperty("--i", k++);
+    b.onclick = async () => {
+      if (G.busy || Date.now() < G.lockUntil) return;
+      G.busy = true; G.votes[i]++;
+      b.classList.add("picked"); box.classList.add("done");
+      await wait(450);
+      G.voter++; G.voter < G.players.length ? drawVote() : showResult();
+    };
     box.appendChild(b);
   });
 }
@@ -254,11 +283,11 @@ async function showResult(){
   for (let t = 0; t < 22; t++) { slot.textContent = pick(G.players); await wait(70 + t*9); }
   slot.textContent = spyName; slot.classList.remove("pop"); void slot.offsetWidth; slot.classList.add("pop");
   await wait(700);
-  $("word").textContent = G.word;
+  $("word").textContent = G.word; $("wordCat").textContent = " " + G.cat;
   const max = Math.max(...G.votes), top = G.votes.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
   const caught = top.length === 1 && top[0] === G.spy;
   $("verdict").textContent = caught ? "Шпиона раскрыли. Победили игроки." : (top.length > 1 ? "Голоса разделились. Шпион ускользнул." : "Обвинили не того. Победил шпион.");
-  $("tally").textContent = "Голоса: " + G.players.map((n,i)=>n+" — "+G.votes[i]).join(", ");
+  $("tally").textContent = "Голоса: " + G.players.map((n,i)=>n+": "+G.votes[i]).join(", ");
   $("after").classList.add("on");
   await wait(500);
   $("again").style.visibility = "visible";
